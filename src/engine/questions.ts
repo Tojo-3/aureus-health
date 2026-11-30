@@ -75,9 +75,12 @@ export const QUESTIONS: Question[] = [
   ] },
 
   // Bloc 2 — historique
-  { id: 'experience', block: 2, type: 'single', title: { fr: 'Depuis combien de temps t’entraînes-tu régulièrement ?', en: 'How long have you trained regularly?' }, options: [
-    o('none', 'Jamais ou presque', 'Never or almost'), o('<6m', 'Moins de 6 mois', 'Less than 6 months'), o('6m-3y', '6 mois à 3 ans', '6 months to 3 years'),
-    o('3y+', 'Plus de 3 ans', 'More than 3 years'), o('stopped', 'J’ai arrêté depuis plus de 6 mois', 'I stopped over 6 months ago'),
+  { id: 'experience', block: 2, type: 'single', title: { fr: 'Ton expérience de l\u2019entraînement', en: 'Your training experience' }, help: { fr: 'On compte comme « régulier » au moins 2 séances par semaine (muscu, sport, course…), sans longue pause.', en: 'Count as "regular" at least 2 sessions a week (gym, sport, running…), without long breaks.' }, options: [
+    o('none', 'Débutant complet', 'Complete beginner', { fr: 'Jamais entraîné régulièrement, ou seulement de temps en temps', en: 'Never trained regularly, or only now and then' }),
+    o('<6m', 'Je m\u2019entraîne depuis moins de 6 mois', 'Training for less than 6 months', { fr: 'J\u2019ai commencé récemment', en: 'I started recently' }),
+    o('6m-3y', 'Je m\u2019entraîne depuis 6 mois à 3 ans', 'Training for 6 months to 3 years', { fr: 'Je connais les exercices de base', en: 'I know the basic exercises' }),
+    o('3y+', 'Je m\u2019entraîne depuis plus de 3 ans', 'Training for more than 3 years', { fr: 'Pratique régulière et installée', en: 'Long-standing regular practice' }),
+    o('stopped', 'Je m\u2019entraînais, mais j\u2019ai arrêté', 'I used to train but stopped', { fr: 'Pause de 6 mois ou plus : on reprend en douceur, les acquis reviennent vite', en: 'Break of 6 months or more: we restart gently, gains come back fast' }),
   ] },
   { id: 'trainingTypes', block: 2, type: 'multi', title: { fr: 'Quel type d’entraînement connais-tu ?', en: 'Which kinds of training do you know?' }, exclusive: 'none', options: [
     o('weights', 'Musculation', 'Weight training'), o('bodyweight', 'Poids du corps', 'Bodyweight'), o('cardio', 'Course / cardio', 'Running / cardio'),
