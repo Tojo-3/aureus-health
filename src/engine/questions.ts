@@ -135,7 +135,7 @@ export const QUESTIONS: Question[] = [
     o('noPork', 'Sans porc', 'No pork'), o('lactose', 'Sans lactose', 'Lactose-free'), o('gluten', 'Sans gluten', 'Gluten-free'), o('nuts', 'Sans fruits à coque', 'Nut-free'),
   ] },
   { id: 'water', block: 6, type: 'single', skippable: true, title: { fr: 'Eau bue par jour', en: 'Water per day' }, options: [o('<1', 'Moins de 1 L', 'Under 1 L'), o('1-2', '1 à 2 L', '1 to 2 L'), o('2+', 'Plus de 2 L', 'Over 2 L')] },
-  { id: 'alcohol', block: 6, type: 'single', skippable: true, title: { fr: 'Alcool', en: 'Alcohol' }, options: [o('never', 'Jamais', 'Never'), o('weekly', 'Quelques verres par semaine', 'A few drinks a week'), o('daily', 'Presque tous les jours', 'Almost daily')] },
+  { id: 'alcohol', block: 6, type: 'single', skippable: true, title: { fr: 'Alcool', en: 'Alcohol' }, options: [o('never', 'Jamais', 'Never'), o('occasionally', 'Occasionnellement', 'Occasionally', { fr: 'Quelques fois par mois, en soirée ou en événement', en: 'A few times a month, at parties or events' }), o('weekly', 'Quelques verres par semaine', 'A few drinks a week'), o('daily', 'Presque tous les jours', 'Almost daily')] },
   { id: 'junk', block: 6, type: 'single', skippable: true, title: { fr: 'Sucreries et aliments transformés', en: 'Sweets and processed food' }, options: [o('rare', 'Rarement', 'Rarely'), o('weekly', 'Quelques fois par semaine', 'A few times a week'), o('daily', 'Tous les jours', 'Daily')] },
   { id: 'weightTendency', block: 6, type: 'single', skippable: true, title: { fr: 'Ton ressenti : prendre du poids, c’est…', en: 'How it feels: gaining weight is…' }, options: [o('hard', 'Très difficile', 'Very hard'), o('normal', 'Normal', 'Normal'), o('easy', 'Très facile', 'Very easy')] },
 
