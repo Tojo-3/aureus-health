@@ -17,9 +17,9 @@ export default function Summary({ answers, onBack, onRestart }: { answers: Answe
     <main className="app">
       <div className="row">
         <button className="icon-btn" aria-label="back" onClick={onBack}><Icon name="back" /></button>
-        <h1 className="display" style={{ fontSize: 30 }}>{lang === 'fr' ? 'Test terminé' : 'Test complete'}</h1>
+        <h1 className="display" style={{ fontSize: 30 }}>{lang === 'fr' ? 'Mes réponses' : 'My answers'}</h1>
       </div>
-      <p className="muted small" style={{ margin: 0 }}>{lang === 'fr' ? 'Le calcul de ton profil arrive à la prochaine étape. Voici tes réponses enregistrées sur ce téléphone.' : 'Profile calculation comes in the next step. Here are your answers saved on this phone.'}</p>
+      <p className="muted small" style={{ margin: 0 }}>{lang === 'fr' ? 'Réponses enregistrées sur ce téléphone. Recommencer le test recalcule ton profil.' : 'Answers saved on this phone. Restarting the test recalculates your profile.'}</p>
       {safetyFlag(answers) && <div className="card small" style={{ borderColor: 'var(--danger)' }}>{lang === 'fr' ? 'Mode doux activé : demande l’accord de ton médecin.' : 'Gentle mode on: check with your doctor.'}</div>}
       <div className="card stack" style={{ gap: 8 }}>
         {QUESTIONS.filter((q) => q.id in answers).map((q) => (
