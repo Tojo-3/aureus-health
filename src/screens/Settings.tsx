@@ -18,10 +18,10 @@ export default function Settings({ onBack }: { onBack: () => void }) {
   }
   async function doImport(f?: File) {
     if (!f) return
-    try { await importBackup(f); setMsg(t('importOk')) } catch { setMsg(t('importError')) }
+    try { await importBackup(f); setMsg(t('importOk')); setTimeout(() => location.reload(), 800) } catch { setMsg(t('importError')) }
   }
   async function doReset() {
-    if (window.confirm(t('resetConfirm'))) { await eraseAll(); setMsg('OK') }
+    if (window.confirm(t('resetConfirm'))) { await eraseAll(); location.reload() }
   }
 
   return (

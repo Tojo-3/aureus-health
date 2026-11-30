@@ -15,14 +15,22 @@ Vite + React + TypeScript, CSS maison (`src/index.css`, thème sombre, accent li
 - `src/engine/archetypes.ts` : 16 archétypes anime + score de correspondance. Bannières attendues dans `public/media/banners/<id>.jpg` (1200×400) ; visuel de secours sinon.
 - `src/engine/plan.ts` : options rythme (min/avg/max), délais (fast/mid/slow ou cycle), nutrition, entretien.
 - `src/engine/explain.ts` : libellés + paragraphes « pourquoi ».
-- `src/screens/` : Welcome, Questionnaire, Result (profil + choix + Valider → KV `plan`), Summary (réponses), Settings (langue, sauvegarde JSON).
-- Clés KV : `answers`, `qIndex`, `completedAnswers`, `plan` ({rhythm, pace, at}).
+- `src/engine/exercises.ts` : bibliothèque (~150 exos : créneau, type, muscles, matériel, niveau, articulations sollicitées, conseils FR/EN).
+- `src/engine/program.ts` : générateur (split selon jours, choix d'exos selon matériel/niveau/blessures, séries par volume hebdo, reps/repos selon fibres et objectif, coupe pour tenir la durée, modules compétences, cardio, routines, deload, entretien) + `today()`.
+- `src/screens/` : Welcome, Questionnaire, Result (profil + choix), Training (Aujourd'hui, Programme, Séance, Exercice, barre de navigation), Summary, Settings.
+- Clés KV : `answers`, `qIndex`, `completedAnswers`, `plan` ({rhythm, pace, at, mode}).
+
+## Médias
+- Vidéos : `public/media/exercises/<id-exercice>.mp4` ; bannières : `public/media/banners/<id-archétype>.jpg` (1200×400, recadrage centré).
+- Détection automatique au build (module virtuel `virtual:aureus-media` dans vite.config.ts) : déposer le fichier suffit. Sans vidéo, la zone reste vide.
+- Mis en cache au premier affichage (Workbox runtime), pas préchargés.
+- Synchro depuis le PC : `scripts/media_map.py` (id → nom de fichier MoveKit / numéro VitalAnimations). MoveKit copié tel quel ; Vital réencodé 540×540 CRF 30.
 
 ## Vérifier
 `npm run build` ; tests du moteur : `npx tsx <script>` sur des personas ; rendu : `npx vite preview` + Playwright (injecter `completedAnswers` dans IndexedDB `aureus-health`/`kv`).
 
 ## Fait / à faire
-1. ✅ Squelette PWA 2. ✅ Questionnaire 3. ✅ Moteur de profil + écran résultat
-4. ⏭ Bibliothèque d'exercices (muscles, matériel maison/salle, exclusions par blessure, emplacement vidéo `public/media/exercises/<id>.mp4` + animation bonhomme de secours) et générateur de séances (split par jours, séries/reps/repos, progression, deload, modules compétences, routines du quotidien, programme d'entretien).
-5. Suivi des séances et de la nutrition, recalage calorique toutes les 2 semaines (étiquette métabolisme).
+1. ✅ Squelette PWA 2. ✅ Questionnaire 3. ✅ Moteur de profil + écran résultat 4. ✅ Bibliothèque d'exercices + générateur de programme + écrans
+5. ⏭ Suivi : saisie des séries/charges par séance, double progression automatique (charges suggérées), historique.
+6. Nutrition : journal repas/macros, pesées, recalage calorique toutes les 2 semaines (étiquette métabolisme), délai réel.
 - Médias : l'utilisateur fournit bannières et vidéos (dossier PC `F:\tmp\tojoh\Downloads\Video\animations\`). Vérifier les licences avant d'en publier (le dépôt est public).

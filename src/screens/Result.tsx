@@ -7,8 +7,9 @@ import { rhythmOptions, timelineOptions, nutrition, maintenance, type Tier, type
 import { whyTraining, whyNutrition, SOMATO_LABEL, FIBER_LABEL, LEVEL_LABEL, RECOVERY_LABEL, PHASE_LABEL } from '../engine/explain'
 import { setKV } from '../lib/db'
 import Icon from '../components/Icon'
+import { BANNERS } from 'virtual:aureus-media'
 
-export interface PlanChoice { rhythm: Tier; pace: Pace; at: string }
+export interface PlanChoice { rhythm: Tier; pace: Pace; at: string; mode?: 'progression' | 'maintenance' }
 
 export default function Result({ answers, initial, onBack, onAnswers, onSettings, onConfirm }: {
   answers: Answers; initial?: PlanChoice | null; onBack: () => void; onAnswers: () => void; onSettings: () => void; onConfirm: (c: PlanChoice) => void
@@ -25,7 +26,7 @@ export default function Result({ answers, initial, onBack, onAnswers, onSettings
   const tl = timelines.find((t) => t.pace === pace) ?? timelines[0]
   const n = nutrition(p, r.days)
   const m = maintenance(p, r)
-  const [imgOk, setImgOk] = useState(true)
+  const [imgOk, setImgOk] = useState(BANNERS.has(arch.id))
   const tierLabel: Record<Tier, string> = { min: fr ? 'Minimum' : 'Minimum', avg: fr ? 'Moyen' : 'Average', max: fr ? 'Maximum' : 'Maximum' }
   const paceLabel: Record<Pace, string> = { fast: fr ? 'Rapide' : 'Fast', mid: fr ? 'Moyen' : 'Medium', slow: fr ? 'Doux' : 'Gentle' }
 
@@ -39,14 +40,14 @@ export default function Result({ answers, initial, onBack, onAnswers, onSettings
   ]
 
   return (
-    <main className="app" style={{ paddingTop: 0 }}>
+    <main className={`app${initial ? ' with-nav' : ''}`} style={{ paddingTop: 0 }}>
       <div className="banner">
         {imgOk
           ? <img src={`${import.meta.env.BASE_URL}media/banners/${arch.id}.jpg`} alt="" onError={() => setImgOk(false)} />
           : <div className="banner-fallback display">{arch.character.split(' ')[0]}</div>}
         <div className="banner-fade" />
         <div className="row banner-bar">
-          <button className="icon-btn" aria-label="back" onClick={onBack}><Icon name="back" /></button>
+          {!initial && <button className="icon-btn" aria-label="back" onClick={onBack}><Icon name="back" /></button>}
           <span className="spacer" />
           <button className="icon-btn" aria-label="settings" onClick={onSettings}><Icon name="gear" /></button>
         </div>
@@ -114,9 +115,9 @@ export default function Result({ answers, initial, onBack, onAnswers, onSettings
       </section>
 
       <button className="btn btn-primary" onClick={async () => {
-        const c: PlanChoice = { rhythm: r.tier, pace: tl.pace, at: new Date().toISOString() }
+        const c: PlanChoice = { rhythm: r.tier, pace: tl.pace, at: initial?.at ?? new Date().toISOString(), mode: initial?.mode ?? 'progression' }
         await setKV('plan', c); onConfirm(c)
-      }}>{fr ? 'Valider mon plan' : 'Confirm my plan'}</button>
+      }}>{initial ? (fr ? 'Enregistrer' : 'Save') : (fr ? 'Valider mon plan' : 'Confirm my plan')}</button>
       <button className="btn btn-ghost" onClick={onAnswers}>{fr ? 'Voir mes réponses' : 'See my answers'}</button>
       <p className="disclaimer">{fr ? 'Estimations à but de coaching, pas un avis médical.' : 'Coaching estimates, not medical advice.'}</p>
     </main>
