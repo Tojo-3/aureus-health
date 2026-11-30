@@ -2,7 +2,7 @@ import { useI18n } from '../lib/i18n'
 import Icon from '../components/Icon'
 import logo from '../logo.png'
 
-export default function Welcome({ onStart, onSettings }: { onStart: () => void; onSettings: () => void }) {
+export default function Welcome({ started, onStart, onSettings }: { started: boolean; onStart: () => void; onSettings: () => void }) {
   const { t } = useI18n()
   return (
     <main className="app">
@@ -19,7 +19,7 @@ export default function Welcome({ onStart, onSettings }: { onStart: () => void; 
       </div>
       <div className="spacer" />
       <div className="card small muted">{t('disclaimer')}</div>
-      <button className="btn btn-primary" onClick={onStart}>{t('start')} <Icon name="arrow" size={16} /></button>
+      <button className="btn btn-primary" onClick={onStart}>{started ? t('resume') : t('start')} <Icon name="arrow" size={16} /></button>
     </main>
   )
 }

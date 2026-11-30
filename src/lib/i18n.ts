@@ -22,8 +22,6 @@ const dict = {
     back: 'Retour',
     continue: 'Continuer',
     skip: 'Je ne sais pas / passer',
-    comingSoon: 'Bientôt disponible',
-    questionnaireSoon: 'Le questionnaire arrive à la prochaine étape.',
   },
   en: {
     tagline: 'Training and nutrition built for your body.',
@@ -44,8 +42,6 @@ const dict = {
     back: 'Back',
     continue: 'Continue',
     skip: "I don't know / skip",
-    comingSoon: 'Coming soon',
-    questionnaireSoon: 'The questionnaire comes in the next step.',
   },
 } as const
 
