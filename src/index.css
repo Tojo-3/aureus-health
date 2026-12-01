@@ -115,3 +115,7 @@ a { color: var(--accent); }
 .chip svg { vertical-align: -2px; }
 input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+/* MoveKit : fond clair inversé en fond sombre, le rouge des muscles est conservé par la rotation de teinte */
+.media video.inv, .ex-thumb video.inv { filter: invert(1) hue-rotate(180deg) contrast(1.05); }
+.media video.raw, .ex-thumb video.raw { background: #fff; }
+.media:has(video.inv) { background: #121212; }

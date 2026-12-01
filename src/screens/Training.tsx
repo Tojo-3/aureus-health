@@ -10,6 +10,10 @@ import { BLOCK, DAY_LONG, DAY_SHORT, EQUIP, MUSCLE, fmtPresc } from '../lib/form
 import Icon from '../components/Icon'
 import logo from '../logo.png'
 
+// Vidéos VitalAnimations (personnage en couleur) : pas d'inversion. Les MoveKit sont inversées pour un fond sombre.
+export const NO_INVERT = new Set(["battle-rope", "db-rdl", "db-standing-press", "front-squat", "hip-abduction", "kb-swing", "machine-lateral-raise", "rear-delt-cable-fly", "step-up", "stepmill"])
+const vcls = (id: string) => (NO_INVERT.has(id) ? 'raw' : 'inv')
+
 export type Tab = 'home' | 'program' | 'nutrition' | 'progress' | 'profile'
 
 export function BottomNav({ tab, go }: { tab: Tab; go: (t: Tab) => void }) {
@@ -29,7 +33,7 @@ export function BottomNav({ tab, go }: { tab: Tab; go: (t: Tab) => void }) {
 export function Media({ id }: { id: string }) {
   return (
     <div className="media">
-      {VIDEOS.has(id) && <video src={`${import.meta.env.BASE_URL}media/exercises/${id}.mp4`} autoPlay loop muted playsInline preload="metadata" />}
+      {VIDEOS.has(id) && <video className={vcls(id)} src={`${import.meta.env.BASE_URL}media/exercises/${id}.mp4`} autoPlay loop muted playsInline preload="metadata" />}
     </div>
   )
 }
@@ -40,7 +44,7 @@ function Row({ x, deload, onOpen }: { x: Prescription; deload: boolean; onOpen: 
   const f = fmtPresc(x, lang, deload)
   return (
     <button className="ex-row" onClick={onOpen}>
-      <div className="ex-thumb">{VIDEOS.has(e.id) && <video src={`${import.meta.env.BASE_URL}media/exercises/${e.id}.mp4#t=1`} muted playsInline preload="metadata" />}</div>
+      <div className="ex-thumb">{VIDEOS.has(e.id) && <video className={vcls(e.id)} src={`${import.meta.env.BASE_URL}media/exercises/${e.id}.mp4#t=1`} muted playsInline preload="metadata" />}</div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div className="ex-name">{e.name[lang]}</div>
         <div className="small muted">{[f.dose, f.rest].filter(Boolean).join(' · ')}</div>
