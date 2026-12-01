@@ -11,8 +11,8 @@ import { BANNERS } from 'virtual:aureus-media'
 
 export interface PlanChoice { rhythm: Tier; pace: Pace; at: string; mode?: 'progression' | 'maintenance' }
 
-export default function Result({ answers, initial, onBack, onAnswers, onSettings, onConfirm }: {
-  answers: Answers; initial?: PlanChoice | null; onBack: () => void; onAnswers: () => void; onSettings: () => void; onConfirm: (c: PlanChoice) => void
+export default function Result({ answers, initial, metabolism, onBack, onAnswers, onSettings, onConfirm }: {
+  answers: Answers; metabolism?: 'fast' | 'normal' | 'slow' | null; initial?: PlanChoice | null; onBack: () => void; onAnswers: () => void; onSettings: () => void; onConfirm: (c: PlanChoice) => void
 }) {
   const { lang } = useI18n()
   const fr = lang === 'fr'
@@ -34,7 +34,7 @@ export default function Result({ answers, initial, onBack, onAnswers, onSettings
     [fr ? 'Silhouette' : 'Build', SOMATO_LABEL[p.somato][lang]],
     [fr ? 'Taux de gras' : 'Body fat', `~${Math.round(p.bodyFat)} %`],
     [fr ? 'Fibres' : 'Fibres', FIBER_LABEL[p.fiber][lang]],
-    [fr ? 'Métabolisme' : 'Metabolism', fr ? 'À confirmer (2 sem.)' : 'To confirm (2 wks)'],
+    [fr ? 'Métabolisme' : 'Metabolism', metabolism ? { fast: fr ? 'Rapide' : 'Fast', normal: 'Normal', slow: fr ? 'Lent' : 'Slow' }[metabolism] : (fr ? 'À confirmer (2 sem.)' : 'To confirm (2 wks)')],
     [fr ? 'Récupération' : 'Recovery', RECOVERY_LABEL[p.recovery][lang]],
     [fr ? 'Niveau' : 'Level', LEVEL_LABEL[p.level][lang]],
   ]

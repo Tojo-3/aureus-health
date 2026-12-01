@@ -42,6 +42,7 @@ export function equipment(p: Profile): Set<Eq> {
   if (a.includes('pullup')) s.add('bar')
   if (a.includes('bands')) s.add('band')
   if (a.includes('outdoor')) { s.add('bar'); s.add('outdoor') }
+  if (a.includes('pool')) s.add('pool')
   return s
 }
 
@@ -189,8 +190,8 @@ function warmup(p: Profile, c: Ctx, lower: boolean): Prescription[] {
 // ——— Cardio de la semaine
 function cardioSessions(p: Profile, c: Ctx): Session[] {
   const easyIds = p.painEffort && p.limits.some((j) => j === 'knee' || j === 'ankle')
-    ? ['bike', 'elliptical', 'arc-trainer', 'walk']
-    : p.recovery === 'R3' || p.comp === 'G5' || p.age >= 45 || p.limits.some((j) => j === 'knee' || j === 'ankle') ? ['incline-walk', 'bike', 'walk'] : ['easy-run', 'incline-walk', 'bike', 'walk']
+    ? ['swim', 'bike', 'elliptical', 'arc-trainer', 'walk']
+    : p.recovery === 'R3' || p.comp === 'G5' || p.age >= 45 || p.limits.some((j) => j === 'knee' || j === 'ankle') ? ['incline-walk', 'bike', 'swim', 'walk'] : ['easy-run', 'incline-walk', 'bike', 'walk']
   const easy = easyIds.map((id) => EX_BY_ID[id]).find((e) => score(e, c) > -Infinity) ?? EX_BY_ID.walk
   const mk = (id: string, e: Exercise, min: number, hard = false): Session => ({
     id, kind: 'cardio', title: hard ? l('Cardio fractionné', 'Interval cardio') : l('Cardio facile', 'Easy cardio'),
@@ -198,7 +199,8 @@ function cardioSessions(p: Profile, c: Ctx): Session[] {
   })
   const out: Session[] = []
   if (p.skills.includes('endurance')) {
-    out.push(mk('c0', easy, 35), mk('c1', easy, 40))
+    const second = c.eq.has('pool') ? EX_BY_ID.swim : easy
+    out.push(mk('c0', easy, 35), mk('c1', second, 40))
     if (!p.safety && p.recovery !== 'R3') out.push(mk('c2', EX_BY_ID[c.eq.has('cardio') ? 'assault-bike' : 'intervals'], 20, true))
   } else if (['SEC', 'RECOMP', 'SANTE', 'ESTH'].includes(p.goal) || p.phase === 'SEC' || p.phase === 'RECOMP') {
     out.push(mk('c0', easy, 30), mk('c1', easy, 30))

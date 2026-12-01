@@ -94,3 +94,24 @@ a { color: var(--accent); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .cue { line-height: 1.45; border-left: 3px solid var(--accent); }
 .chips .chip { display: inline-flex; align-items: center; cursor: default; font-size: 13px; height: 30px; }
+.bottom-nav { grid-template-columns: repeat(5, 1fr); }
+.bottom-nav button { font-size: 10px; padding: 6px 2px; }
+.sticky-cta { position: sticky; bottom: calc(env(safe-area-inset-bottom) + 12px); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.ex-head { background: none; border: 0; color: var(--text); padding: 0; font-size: 16px; gap: 8px; }
+.set-row { display: flex; align-items: center; gap: 8px; }
+.set-row.done .set-in input { color: var(--accent); }
+.set-n { width: 22px; text-align: center; color: var(--muted); font: 600 14px var(--display); }
+.set-in { flex: 1; display: flex; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; }
+.set-in input { width: 100%; background: none; border: 0; color: var(--text); font: 600 16px var(--body); padding: 10px 0; outline: none; min-width: 0; }
+.set-in span { color: var(--muted); font-size: 12px; }
+.set-ok { width: 44px; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); display: grid; place-items: center; }
+.set-ok[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.water { display: flex; flex-wrap: wrap; gap: 6px; }
+.water button { width: 26px; height: 34px; border-radius: 6px 6px 10px 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.water button.on { background: #5BB8FF; border-color: #5BB8FF; }
+.input { width: 100%; box-sizing: border-box; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; color: var(--text); padding: 10px 12px; font: 500 16px var(--body); min-width: 0; }
+.chip svg { vertical-align: -2px; }
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }

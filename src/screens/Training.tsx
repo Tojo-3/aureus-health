@@ -1,5 +1,8 @@
 // Écrans d'entraînement : Aujourd'hui, Programme, Séance, Exercice.
+import { useEffect, useState } from 'react'
 import { VIDEOS } from 'virtual:aureus-media'
+import { db } from '../lib/db'
+import { dayKey } from '../lib/tracking'
 import { useI18n } from '../lib/i18n'
 import { EX_BY_ID } from '../engine/exercises'
 import { today, type Program, type Prescription, type Session, type Routine } from '../engine/program'
@@ -7,12 +10,13 @@ import { BLOCK, DAY_LONG, DAY_SHORT, EQUIP, MUSCLE, fmtPresc } from '../lib/form
 import Icon from '../components/Icon'
 import logo from '../logo.png'
 
-export type Tab = 'home' | 'program' | 'profile'
+export type Tab = 'home' | 'program' | 'nutrition' | 'progress' | 'profile'
 
 export function BottomNav({ tab, go }: { tab: Tab; go: (t: Tab) => void }) {
   const { lang } = useI18n()
   const fr = lang === 'fr'
-  const items: [Tab, 'home' | 'list' | 'user', string][] = [['home', 'home', fr ? 'Aujourd’hui' : 'Today'], ['program', 'list', fr ? 'Programme' : 'Program'], ['profile', 'user', fr ? 'Profil' : 'Profile']]
+  const items: [Tab, 'home' | 'list' | 'food' | 'chart' | 'user', string][] = [['home', 'home', fr ? 'Aujourd’hui' : 'Today'], ['program', 'list', fr ? 'Programme' : 'Program'],
+    ['nutrition', 'food', fr ? 'Nutrition' : 'Nutrition'], ['progress', 'chart', fr ? 'Suivi' : 'Progress'], ['profile', 'user', fr ? 'Profil' : 'Profile']]
   return (
     <nav className="bottom-nav">
       {items.map(([t, ic, label]) => (
@@ -53,6 +57,9 @@ export function Home({ program, start, onSession, onRoutine, onSettings }: {
   const fr = lang === 'fr'
   const t = today(program, start)
   const s = t.session
+  const [doneIds, setDoneIds] = useState<string[]>([])
+  useEffect(() => { db.sessions.where('date').equals(dayKey()).toArray().then((g) => setDoneIds(g.map((x) => x.programId))) }, [])
+  const done = !!s && doneIds.includes(s.id)
   return (
     <main className="app with-nav">
       <div className="row">
@@ -75,7 +82,7 @@ export function Home({ program, start, onSession, onRoutine, onSettings }: {
           <div className="eyebrow">{fr ? 'Séance du jour' : 'Today’s session'}</div>
           <div className="display" style={{ fontSize: 34 }}>{s.title[lang]}</div>
           <div className="small muted">~{s.estMin} min · {s.items.filter((x) => x.block !== 'warmup').length} {fr ? 'exercices' : 'exercises'}</div>
-          <div className="row" style={{ color: 'var(--accent)', fontWeight: 600, fontSize: 14 }}>{fr ? 'Voir la séance' : 'Open session'} <Icon name="arrow" size={16} /></div>
+          <div className="row" style={{ color: 'var(--accent)', fontWeight: 600, fontSize: 14 }}>{done ? <><Icon name="check" size={16} /> {fr ? 'Séance faite, bravo' : 'Session done, nice'}</> : <>{fr ? 'Voir la séance' : 'Open session'} <Icon name="arrow" size={16} /></>}</div>
         </button>
       ) : (
         <div className="card today">
@@ -157,8 +164,8 @@ export function ProgramView({ program, start, onSession, onRoutine, onMode, onCh
   )
 }
 
-export function SessionView({ session, routine, deload, onBack, onExercise }: {
-  session?: Session; routine?: Routine; deload: boolean; onBack: () => void; onExercise: (x: Prescription) => void
+export function SessionView({ session, routine, deload, onBack, onExercise, onStart }: {
+  session?: Session; routine?: Routine; deload: boolean; onBack: () => void; onExercise: (x: Prescription) => void; onStart?: () => void
 }) {
   const { lang } = useI18n()
   const fr = lang === 'fr'
@@ -184,6 +191,7 @@ export function SessionView({ session, routine, deload, onBack, onExercise }: {
           {items.filter((x) => x.block === b).map((x, i) => <Row key={i} x={x} deload={deload} onOpen={() => onExercise(x)} />)}
         </section>
       ))}
+      {session && onStart && <button className="btn btn-primary sticky-cta" onClick={onStart}>{fr ? 'Commencer la séance' : 'Start session'} <Icon name="arrow" size={16} /></button>}
     </main>
   )
 }

@@ -3,7 +3,8 @@ import Dexie, { type Table } from 'dexie'
 // Toutes les données vivent dans IndexedDB, sur l'appareil. Aucun serveur.
 export interface KV { key: string; value: unknown }
 export interface Measure { id?: number; date: string; weightKg?: number; waistCm?: number; neckCm?: number; hipCm?: number; note?: string }
-export interface SessionLog { id?: number; date: string; programId: string; dayIndex: number; sets: { exerciseId: string; reps: number; loadKg?: number; rpe?: number }[] }
+export interface SetLog { exId: string; set: number; reps?: number; kg?: number; sec?: number; min?: number }
+export interface SessionLog { id?: number; date: string; programId: string; title: string; minutes?: number; sets: SetLog[] }
 export interface MealLog { id?: number; date: string; name: string; kcal: number; proteinG?: number; carbsG?: number; fatG?: number }
 
 class AureusDB extends Dexie {

@@ -14,7 +14,7 @@ export const EQUIP: Record<Eq, { fr: string; en: string }> = {
   none: { fr: 'Sans matériel', en: 'No equipment' }, box: { fr: 'Banc, marche ou chaise', en: 'Bench, step or chair' }, db: { fr: 'Haltères', en: 'Dumbbells' },
   bar: { fr: 'Barre de traction', en: 'Pull-up bar' }, band: { fr: 'Élastique', en: 'Band' }, barbell: { fr: 'Barre', en: 'Barbell' },
   bench: { fr: 'Banc', en: 'Bench' }, cable: { fr: 'Poulie', en: 'Cable' }, machine: { fr: 'Machine', en: 'Machine' },
-  kb: { fr: 'Kettlebell', en: 'Kettlebell' }, cardio: { fr: 'Machine cardio', en: 'Cardio machine' }, outdoor: { fr: 'Spot extérieur', en: 'Outdoor spot' },
+  kb: { fr: 'Kettlebell', en: 'Kettlebell' }, cardio: { fr: 'Machine cardio', en: 'Cardio machine' }, outdoor: { fr: 'Spot extérieur', en: 'Outdoor spot' }, pool: { fr: 'Piscine', en: 'Pool' },
 }
 export const BLOCK: Record<Prescription['block'], { fr: string; en: string }> = {
   warmup: { fr: 'Échauffement', en: 'Warm-up' }, skill: { fr: 'Compétences', en: 'Skills' }, main: { fr: 'Principal', en: 'Main work' },

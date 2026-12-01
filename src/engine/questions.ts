@@ -182,7 +182,7 @@ export const QUESTIONS: Question[] = [
   // Bloc 9 — logistique
   { id: 'equipment', block: 9, type: 'multi', title: { fr: 'Où et avec quoi t’entraînes-tu ?', en: 'Where and with what do you train?' }, options: [
     o('gym', 'Salle de sport', 'Gym'), o('home0', 'Maison, sans matériel', 'Home, no equipment'), o('dumbbells', 'Haltères', 'Dumbbells'),
-    o('bands', 'Élastiques', 'Bands'), o('pullup', 'Barre de traction', 'Pull-up bar'), o('outdoor', 'Extérieur (parc, spot)', 'Outdoors (park, spot)'),
+    o('bands', 'Élastiques', 'Bands'), o('pullup', 'Barre de traction', 'Pull-up bar'), o('outdoor', 'Extérieur (parc, spot)', 'Outdoors (park, spot)'), o('pool', 'Piscine', 'Pool'),
   ] },
   { id: 'daysMax', block: 9, type: 'single', title: { fr: 'Combien de jours par semaine au maximum ?', en: 'Max days per week?' }, options: ['2', '3', '4', '5', '6'].map((d) => o(d, `${d} jours`, `${d} days`)) },
   { id: 'minutesMax', block: 9, type: 'single', title: { fr: 'Durée maximale d’une séance', en: 'Max session length' }, options: ['30', '45', '60', '75', '90'].map((m) => o(m, `${m} min`, `${m} min`)) },

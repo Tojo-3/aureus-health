@@ -9,7 +9,7 @@ export type Slot =
 export type Kind = 'heavy' | 'mod' | 'iso' | 'power' | 'hold' | 'cardio' | 'mob' | 'skill'
 export type Muscle = 'chest' | 'back' | 'shoulders' | 'biceps' | 'triceps' | 'quads' | 'hams' | 'glutes' | 'calves' | 'core' | 'forearms' | 'full'
 // none = rien ; box = marche, chaise, banc de parc ; bar = barre de traction / barres de parc ; outdoor = spot extérieur
-export type Eq = 'none' | 'box' | 'db' | 'bar' | 'band' | 'barbell' | 'bench' | 'cable' | 'machine' | 'kb' | 'cardio' | 'outdoor'
+export type Eq = 'none' | 'box' | 'db' | 'bar' | 'band' | 'barbell' | 'bench' | 'cable' | 'machine' | 'kb' | 'cardio' | 'outdoor' | 'pool'
 export type Joint = 'neck' | 'shoulder' | 'elbow' | 'wrist' | 'back' | 'hip' | 'knee' | 'ankle'
 export type Unit = 'reps' | 'sec' | 'min' | 'm'
 
@@ -62,6 +62,9 @@ export const EXERCISES: Exercise[] = [
     c('Buste penché, poids sur la jambe avant.', 'Lean the torso, weight on the front leg.')], { uni: true }),
 
   // ——— Charnière de hanche
+  x('trap-bar-deadlift', 'Soulevé de terre trap bar', 'Trap bar deadlift', 'hinge', 'heavy', ['quads', 'glutes', 'hams', 'back'], ['barbell'], 1, [], [
+    c('Au centre de la barre hexagonale, dos neutre, pousse le sol.', 'Stand inside the hex bar, neutral back, push the floor away.'),
+    c('Plus facile à apprendre et plus doux pour le dos que la barre droite.', 'Easier to learn and kinder to the back than a straight bar.')]),
   x('deadlift', 'Soulevé de terre', 'Deadlift', 'hinge', 'heavy', ['hams', 'glutes', 'back'], ['barbell'], 2, ['back'], [
     c('Barre contre les tibias, dos neutre, épaules au-dessus de la barre.', 'Bar against the shins, neutral back, shoulders over the bar.'),
     c('Pousse le sol avec les jambes, la barre frôle le corps.', 'Push the floor away, keep the bar close.')]),
@@ -97,6 +100,9 @@ export const EXERCISES: Exercise[] = [
   x('lateral-lunge', 'Fente latérale', 'Lateral lunge', 'lunge', 'mod', ['quads', 'glutes'], ['none'], 1, ['knee'], [
     c('Assieds-toi sur une hanche, l’autre jambe reste tendue.', 'Sit into one hip, the other leg stays straight.'),
     c('Travaille adducteurs et mobilité de hanche.', 'Trains adductors and hip mobility.')], { uni: true }),
+  x('barbell-split-squat', 'Split squat à la barre', 'Barbell split squat', 'lunge', 'mod', ['quads', 'glutes'], ['barbell'], 2, ['knee'], [
+    c('Pieds décalés, descends droit sans bouger les pieds.', 'Staggered stance, drop straight down without moving the feet.'),
+    c('Genou arrière près du sol, buste droit.', 'Rear knee near the floor, upright torso.')], { uni: true }),
   x('step-up', 'Montée sur banc', 'Step-up', 'lunge', 'mod', ['quads', 'glutes'], ['box'], 1, ['knee'], [
     c('Pied entier sur la marche, pousse avec la jambe du haut.', 'Whole foot on the step, push with the top leg.'),
     c('Ne t’aide pas avec la jambe du bas.', 'Don’t push off the bottom leg.')], { uni: true }),
@@ -123,6 +129,9 @@ export const EXERCISES: Exercise[] = [
   x('pushup', 'Pompes', 'Push-up', 'hpush', 'mod', ['chest', 'triceps', 'shoulders', 'core'], ['none'], 1, ['wrist', 'shoulder'], [
     c('Corps gainé en planche, mains sous les épaules.', 'Body braced like a plank, hands under shoulders.'),
     c('Poitrine près du sol, coudes à ~45°.', 'Chest near the floor, elbows at ~45°.')]),
+  x('knee-pushup', 'Pompes sur les genoux', 'Knee push-up', 'hpush', 'mod', ['chest', 'triceps'], ['none'], 1, ['wrist'], [
+    c('Genoux au sol, corps aligné des genoux à la tête.', 'Knees down, body straight from knees to head.'),
+    c('Première étape vers les pompes complètes.', 'First step toward full push-ups.')]),
   x('incline-pushup', 'Pompes inclinées', 'Incline push-up', 'hpush', 'mod', ['chest', 'triceps'], ['box'], 1, ['wrist'], [
     c('Mains sur un banc : plus c’est haut, plus c’est facile.', 'Hands on a bench: the higher, the easier.'),
     c('Étape avant les pompes au sol.', 'Step before floor push-ups.')]),
@@ -135,6 +144,9 @@ export const EXERCISES: Exercise[] = [
   x('dips', 'Dips', 'Dips', 'hpush', 'mod', ['chest', 'triceps', 'shoulders'], ['bar'], 2, ['shoulder', 'elbow'], [
     c('Descends jusqu’à ~90° aux coudes, pas plus si l’épaule tire.', 'Lower to ~90° at the elbow, no deeper if the shoulder pulls.'),
     c('Épaules basses, loin des oreilles.', 'Shoulders down, away from the ears.')]),
+  x('machine-chest-press', 'Presse pectoraux machine', 'Machine chest press', 'hpush', 'heavy', ['chest', 'triceps', 'shoulders'], ['machine'], 1, [], [
+    c('Poignées à hauteur du milieu de la poitrine.', 'Handles level with mid-chest.'),
+    c('Idéal pour pousser lourd en sécurité.', 'Great for pressing heavy safely.')]),
   x('band-chest-press', 'Développé élastique', 'Band chest press', 'hpush', 'mod', ['chest', 'triceps'], ['band'], 1, [], [
     c('Élastique dans le dos, pousse devant toi.', 'Band behind your back, press forward.'),
     c('Contrôle le retour.', 'Control the return.')]),
@@ -181,6 +193,9 @@ export const EXERCISES: Exercise[] = [
   x('towel-row', 'Rowing serviette à la porte', 'Door towel row', 'hpull', 'mod', ['back', 'biceps'], ['none'], 1, [], [
     c('Serviette passée autour d’une poignée de porte solide, corps penché en arrière.', 'Towel around a sturdy door handle, lean back.'),
     c('Tire la poitrine vers la porte, pieds plus près = plus dur.', 'Pull the chest to the door, feet closer = harder.')]),
+  x('backpack-row', 'Rowing sac à dos', 'Backpack row', 'hpull', 'mod', ['back', 'biceps'], ['none'], 1, [], [
+    c('Sac chargé (livres, bouteilles), buste penché, dos plat.', 'Loaded backpack (books, bottles), torso bent, flat back.'),
+    c('Tire le sac vers le nombril.', 'Pull the bag to your navel.')]),
   x('band-row', 'Rowing élastique', 'Band row', 'hpull', 'mod', ['back', 'biceps'], ['band'], 1, [], [
     c('Élastique fixé devant toi, tire vers les côtes.', 'Band anchored in front, pull to the ribs.'),
     c('Pause 1 s en fin de mouvement.', 'Pause 1 s at the end.')]),
@@ -218,6 +233,9 @@ export const EXERCISES: Exercise[] = [
   x('db-fly', 'Écarté haltères', 'Dumbbell fly', 'chest_iso', 'iso', ['chest'], ['db', 'bench'], 1, ['shoulder'], [
     c('Ouvre jusqu’à l’étirement, sans douleur à l’épaule.', 'Open to a stretch, no shoulder pain.'),
     c('Charge légère, mouvement lent.', 'Light load, slow movement.')]),
+  x('cable-fly', 'Écarté poulie haut-bas', 'High-to-low cable fly', 'chest_iso', 'iso', ['chest'], ['cable'], 1, [], [
+    c('Poulies hautes, ramène les mains vers le bas devant les hanches.', 'High pulleys, bring the hands down in front of the hips.'),
+    c('Cible le bas des pectoraux.', 'Targets the lower chest.')]),
   x('db-lateral-raise', 'Élévations latérales', 'Lateral raise', 'side_delt', 'iso', ['shoulders'], ['db'], 1, [], [
     c('Monte jusqu’à hauteur d’épaules, petits doigts légèrement hauts.', 'Raise to shoulder height, pinkies slightly up.'),
     c('Pas d’élan, descente lente.', 'No swinging, slow descent.')]),
@@ -260,6 +278,9 @@ export const EXERCISES: Exercise[] = [
   x('bayesian-curl', 'Curl bayésien', 'Bayesian curl', 'biceps', 'iso', ['biceps'], ['cable'], 2, [], [
     c('Dos à la poulie, bras en arrière : étirement maximal.', 'Back to the pulley, arm behind: maximum stretch.'),
     c('Coude fixe.', 'Elbow fixed.')], { uni: true }),
+  x('cable-curl', 'Curl barre à la poulie', 'Cable bar curl', 'biceps', 'iso', ['biceps'], ['cable'], 1, [], [
+    c('Coudes fixes, tension constante.', 'Elbows fixed, constant tension.'),
+    c('Contrôle la descente.', 'Control the descent.')]),
   x('preacher-curl', 'Curl pupitre', 'Preacher curl', 'biceps', 'iso', ['biceps'], ['machine'], 1, ['elbow'], [
     c('Bras collés au pupitre.', 'Arms flat on the pad.'),
     c('Ne verrouille pas brutalement en bas.', 'Don’t snap into lockout at the bottom.')]),
@@ -281,6 +302,9 @@ export const EXERCISES: Exercise[] = [
   x('overhead-triceps', 'Extension triceps au-dessus de la tête', 'Overhead triceps extension', 'triceps', 'iso', ['triceps'], ['db'], 1, ['elbow', 'shoulder'], [
     c('Haltère derrière la tête, coudes vers l’avant.', 'Dumbbell behind the head, elbows forward.'),
     c('Étirement long du triceps.', 'Long triceps stretch.')]),
+  x('machine-triceps', 'Extension triceps machine', 'Machine triceps extension', 'triceps', 'iso', ['triceps'], ['machine'], 1, [], [
+    c('Coudes alignés sur l’axe de la machine.', 'Elbows aligned with the machine’s pivot.'),
+    c('Extension complète, retour lent.', 'Full extension, slow return.')]),
   x('bench-dips', 'Dips sur banc', 'Bench dips', 'triceps', 'iso', ['triceps'], ['box'], 1, ['shoulder'], [
     c('Mains sur un banc, descends à 90° maximum.', 'Hands on a bench, lower to 90° at most.'),
     c('Épaules basses.', 'Shoulders down.')]),
@@ -295,6 +319,9 @@ export const EXERCISES: Exercise[] = [
   x('wall-sit', 'Chaise au mur', 'Wall sit', 'quad_iso', 'hold', ['quads'], ['none'], 1, ['knee'], [
     c('Dos au mur, genoux à 90°.', 'Back on the wall, knees at 90°.'),
     c('Respire calmement.', 'Breathe steadily.')], { unit: 'sec' }),
+  x('band-leg-curl', 'Leg curl élastique', 'Band leg curl', 'ham_iso', 'iso', ['hams'], ['band'], 1, [], [
+    c('Allongé, élastique à la cheville, ramène le talon vers les fesses.', 'Lying down, band at the ankle, bring the heel to the glutes.'),
+    c('Retour lent.', 'Slow return.')]),
   x('lying-leg-curl', 'Leg curl allongé', 'Lying leg curl', 'ham_iso', 'iso', ['hams'], ['machine'], 1, [], [
     c('Hanches collées au banc.', 'Hips glued to the pad.'),
     c('Descente en 3 s.', '3 s descent.')]),
@@ -316,6 +343,9 @@ export const EXERCISES: Exercise[] = [
   x('glute-bridge', 'Pont fessier', 'Glute bridge', 'glute', 'mod', ['glutes', 'hams'], ['none'], 1, [], [
     c('Talons près des fesses, monte en serrant.', 'Heels near the glutes, rise and squeeze.'),
     c('Version une jambe pour progresser.', 'Single-leg version to progress.')]),
+  x('band-glute-bridge', 'Pont fessier élastique', 'Band glute bridge', 'glute', 'mod', ['glutes'], ['band'], 1, [], [
+    c('Élastique au-dessus des genoux, garde-les écartés en montant.', 'Band above the knees, keep them apart as you rise.'),
+    c('Serre 1 s en haut.', 'Squeeze 1 s at the top.')]),
   x('frog-pump', 'Frog pump', 'Frog pump', 'glute', 'iso', ['glutes'], ['none'], 1, [], [
     c('Plantes de pieds collées, genoux ouverts.', 'Soles together, knees open.'),
     c('Petites montées rapides, gros serrage.', 'Short fast reps, hard squeeze.')]),
@@ -337,6 +367,9 @@ export const EXERCISES: Exercise[] = [
   x('calf-raise', 'Mollets debout', 'Standing calf raise', 'calf', 'iso', ['calves'], ['box'], 1, [], [
     c('Sur une marche, descends le talon sous le niveau.', 'On a step, drop the heel below level.'),
     c('Une jambe à la fois pour progresser.', 'Single leg to progress.')]),
+  x('machine-calf-raise', 'Mollets debout machine', 'Standing calf raise machine', 'calf', 'iso', ['calves'], ['machine'], 1, [], [
+    c('Genoux presque tendus, amplitude complète.', 'Knees nearly straight, full range.'),
+    c('Pause en bas en étirement.', 'Pause at the bottom stretch.')]),
   x('tibialis-raise', 'Relevés de pointes', 'Tibialis raise', 'calf', 'iso', ['calves'], ['none'], 1, [], [
     c('Dos au mur, relève les pointes de pied.', 'Back against a wall, lift your toes.'),
     c('Protège les tibias et les chevilles.', 'Protects shins and ankles.')]),
@@ -354,6 +387,9 @@ export const EXERCISES: Exercise[] = [
   x('dead-bug', 'Dead bug', 'Dead bug', 'core', 'iso', ['core'], ['none'], 1, [], [
     c('Bas du dos plaqué au sol en permanence.', 'Lower back pressed down at all times.'),
     c('Bras et jambe opposés s’allongent lentement.', 'Opposite arm and leg extend slowly.')]),
+  x('bird-dog', 'Bird dog', 'Bird dog', 'core', 'iso', ['core', 'back'], ['none'], 1, [], [
+    c('À quatre pattes, allonge bras et jambe opposés sans bouger le bassin.', 'On all fours, extend opposite arm and leg without moving the hips.'),
+    c('Excellent pour un dos sensible.', 'Excellent for a sensitive back.')], { uni: true }),
   x('hollow-hold', 'Hollow hold', 'Hollow hold', 'core', 'hold', ['core'], ['none'], 2, [], [
     c('Bas du dos au sol, bras et jambes tendus au ras du sol.', 'Lower back down, arms and legs long, just off the floor.'),
     c('Base du gainage de gymnaste.', 'The gymnast’s core foundation.')], { unit: 'sec' }),
@@ -398,6 +434,15 @@ export const EXERCISES: Exercise[] = [
   x('sled-push', 'Poussée de traîneau', 'Sled push', 'conditioning', 'power', ['quads', 'glutes', 'full'], ['machine'], 1, [], [
     c('Corps penché à 45°, petits pas puissants.', 'Body at 45°, short powerful steps.'),
     c('Accélération sans impact.', 'Acceleration without impact.')], { unit: 'm' }),
+  x('burpee', 'Burpee', 'Burpee', 'conditioning', 'cardio', ['full'], ['none'], 1, ['wrist', 'knee'], [
+    c('Mains au sol, pieds en arrière, pompe facultative, saut.', 'Hands down, feet back, optional push-up, jump.'),
+    c('Rythme régulier plutôt que précipité.', 'Steady rhythm rather than rushed.')]),
+  x('mountain-climber', 'Mountain climber', 'Mountain climber', 'conditioning', 'cardio', ['core', 'full'], ['none'], 1, ['wrist'], [
+    c('Position de pompe, ramène les genoux vers la poitrine en alternant.', 'Push-up position, drive knees to chest alternately.'),
+    c('Hanches basses, épaules au-dessus des mains.', 'Hips low, shoulders over hands.')], { unit: 'sec' }),
+  x('shadow-boxing', 'Shadow boxing', 'Shadow boxing', 'conditioning', 'cardio', ['shoulders', 'core', 'full'], ['none'], 1, [], [
+    c('Garde haute, enchaîne directs et crochets en restant mobile.', 'Hands up, chain jabs and hooks while moving.'),
+    c('Rounds de 2 à 3 min.', '2–3 min rounds.')], { unit: 'min' }),
   x('battle-rope', 'Cordes ondulatoires', 'Battle ropes', 'conditioning', 'cardio', ['shoulders', 'core', 'full'], ['machine'], 1, [], [
     c('Demi-squat, vagues rapides avec les bras.', 'Half squat, fast waves with the arms.'),
     c('Intervalles 20 à 30 s.', '20–30 s intervals.')], { unit: 'sec' }),
@@ -526,6 +571,9 @@ export const EXERCISES: Exercise[] = [
   x('stepmill', 'Escalier mécanique', 'Stair climber', 'cardio', 'cardio', ['glutes', 'quads', 'full'], ['cardio'], 1, [], [
     c('Pied entier sur la marche, ne t’appuie pas sur les bras.', 'Whole foot on the step, don’t lean on the rails.'),
     c('Brûle beaucoup, renforce les fessiers.', 'High burn, strong glutes.')], { unit: 'min' }),
+  x('swim', 'Natation', 'Swimming', 'cardio', 'cardio', ['full', 'back'], ['pool'], 1, [], [
+    c('Allure régulière, expire dans l’eau.', 'Steady pace, breathe out underwater.'),
+    c('Cardio sans impact, idéal en récupération.', 'Zero-impact cardio, ideal for recovery.')], { unit: 'min' }),
   x('obstacle-circuit', 'Circuit d’obstacles', 'Obstacle circuit', 'conditioning', 'skill', ['full'], ['outdoor'], 2, ['ankle', 'knee', 'wrist'], [
     c('Enchaîne passements, sauts et quadrupédie 30 à 60 s.', 'Chain vaults, jumps and quadrupedal moves for 30–60 s.'),
     c('Qualité d’abord : arrête quand la technique se dégrade.', 'Quality first: stop when technique fades.')], { unit: 'sec' }),
@@ -537,6 +585,9 @@ export const EXERCISES: Exercise[] = [
   x('high-knees', 'Montées de genoux sur place', 'High knees in place', 'routine', 'cardio', ['full'], ['none'], 1, [], [
     c('30 s, rythme modéré.', '30 s, moderate pace.'),
     c('Alternative à la marche au bureau.', 'Desk alternative to walking.')], { unit: 'sec' }),
+  x('jumping-jack', 'Jumping jacks', 'Jumping jacks', 'routine', 'cardio', ['full'], ['none'], 1, ['ankle'], [
+    c('Saute en écartant bras et jambes, rythme léger.', 'Jump spreading arms and legs, light rhythm.'),
+    c('Réveille le corps en 30 s.', 'Wakes the body up in 30 s.')], { unit: 'sec' }),
   x('calf-pump', 'Pompe des mollets', 'Calf pump', 'routine', 'mob', ['calves'], ['none'], 1, [], [
     c('Assis ou debout, monte et descends sur les pointes.', 'Seated or standing, rise and lower on the toes.'),
     c('Fait remonter le sang des jambes.', 'Helps blood return from the legs.')]),

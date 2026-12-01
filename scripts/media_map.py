@@ -39,4 +39,37 @@ MK = {
 VA = {'front-squat':'0056','reverse-lunge':'0059','cable-glute-kickback':'0061','bike':'0062','bulgarian-split-squat':'0063','db-rdl':'0065',
  'hip-abduction':'0069','kb-swing':'0072','battle-rope':'0076','step-up':'0081','stepmill':'0083','db-standing-press':'0090',
  'machine-lateral-raise':'0097','rear-delt-cable-fly':'0100'}
+MK.update({
+ "archer-pushup": "Archer Push-Up 3D Animation _ MoveKit.mp4",
+ "backpack-row": "Backpack Row 3D Animation _ MoveKit.mp4",
+ "swim": "Freestyle Swim 3D Exercise Animation Clip _ MoveKit.mp4",
+ "band-glute-bridge": "Band Glute Bridge 3D Animation for Apps _ MoveKit.mp4",
+ "band-lateral-raise": "Band Lateral Raise 3D Animation — Side Delts _ MoveKit.mp4",
+ "band-leg-curl": "Band Leg Curl 3D Animation for Fitness Apps _ MoveKit.mp4",
+ "barbell-split-squat": "Barbell Split Squat 3D Animation — Quads & Glutes _ MoveKit.mp4",
+ "bird-dog": "Bird Dog Exercise 3D Animation for Apps _ MoveKit.mp4",
+ "knee-pushup": "Bodyweight Knee Push-Ups 3D Animation — Chest _ MoveKit.mp4",
+ "reverse-lunge": "Bodyweight Reverse Lunge 3D Animation — Legs _ MoveKit.mp4",
+ "box-jump": "Box Jump 3D Animation — Plyometric Asset _ MoveKit.mp4",
+ "bulgarian-split-squat": "Bulgarian Split Squat 3D Animation — Legs _ MoveKit.mp4",
+ "burpee": "Burpee 3D Animation — Conditioning Asset _ MoveKit.mp4",
+ "cable-curl": "Cable Bar Curl 3D Animation — Biceps Asset _ MoveKit.mp4",
+ "cable-fly": "Cable High-to-Low Fly 3D Exercise Animation _ MoveKit.mp4",
+ "wrist-curls": "Dumbbell Wrist Curl 3D Animation — Forearm Asset _ MoveKit.mp4",
+ "hammer-curl": "Dumbbell Hammer Curl 3D Animation — Biceps Asset _ MoveKit.mp4",
+ "side-plank": "Elbow Side Plank 3D Animation — Obliques Asset _ MoveKit.mp4",
+ "glute-bridge": "Glute Bridge 3D Animation for Fitness Apps _ MoveKit.mp4",
+ "bike": "Indoor Cycling Spin Bike 3D Animation _ MoveKit.mp4",
+ "jumping-jack": "Jumping Jack 3D Exercise Animation Clip _ MoveKit.mp4",
+ "machine-chest-press": "Machine Chest Press 3D Animation — Chest Asset _ MoveKit.mp4",
+ "machine-triceps": "Machine Tricep Extension 3D Exercise Animation _ MoveKit.mp4",
+ "mountain-climber": "Mountain Climber 3D Animation — Core & Cardio _ MoveKit.mp4",
+ "nordic-curl": "Nordic Hamstring Curl 3D Exercise Animation _ MoveKit.mp4",
+ "intervals": "Running Intervals 3D Exercise Animation _ MoveKit.mp4",
+ "shadow-boxing": "Shadow Boxing 3D Exercise Animation Loop _ MoveKit.mp4",
+ "machine-calf-raise": "Standing Calf Raise Machine 3D Animation _ MoveKit.mp4",
+ "trap-bar-deadlift": "Trap Bar Deadlift 3D Exercise Animation _ MoveKit.mp4"
+})
+# Remplacées par des versions MoveKit plus fidèles
+for k in ('reverse-lunge', 'bulgarian-split-squat', 'bike', 'cable-glute-kickback'): VA.pop(k, None)
 ROOT='F:\\tmp\\tojoh\\Downloads\\Video\\animations\\'

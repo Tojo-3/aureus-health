@@ -6,6 +6,11 @@ const paths = {
   list: 'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   chevron: 'M9 6l6 6-6 6',
+  food: 'M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  check: 'M5 12l5 5L20 7',
+  plus: 'M12 5v14M5 12h14',
+  close: 'M6 6l12 12M18 6L6 18',
 }
 export default function Icon({ name, size = 20 }: { name: keyof typeof paths; size?: number }) {
   return (
