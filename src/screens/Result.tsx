@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../lib/i18n'
 import type { Answers } from '../engine/questions'
-import { computeProfile, profileCode } from '../engine/profile'
+import { computeProfile } from '../engine/profile'
 import { matchArchetype } from '../engine/archetypes'
 import { rhythmOptions, timelineOptions, nutrition, maintenance, type Tier, type Pace } from '../engine/plan'
 import { whyTraining, whyNutrition, SOMATO_LABEL, FIBER_LABEL, LEVEL_LABEL, RECOVERY_LABEL, PHASE_LABEL } from '../engine/explain'
@@ -65,7 +65,6 @@ export default function Result({ answers, initial, metabolism, onBack, onAnswers
       <div className="stat-grid">
         {stats.map(([k, v]) => <div key={k} className="card stat"><div className="eyebrow">{k}</div><div className="stat-v">{v}</div></div>)}
       </div>
-      <div className="small muted code">{profileCode(p, r.days, r.minutes)}</div>
 
       <section className="stack">
         <div className="eyebrow">{fr ? 'Pourquoi ce programme' : 'Why this program'}</div>
